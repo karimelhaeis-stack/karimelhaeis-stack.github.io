@@ -1,176 +1,56 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karim El Haeis – Data Analytics Portfolio</title>
-<meta name="description" content="Data Analyst for SAP Analytics Cloud and Power BI. Portfolio of Karim El Haeis, Düsseldorf.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#F8FAFD;color:#0E1A2E;font-family:'Inter',system-ui,sans-serif;line-height:1.65}
-a{color:#1F4FD8;text-decoration:none}a:hover{text-decoration:underline}
-button{font-family:inherit;cursor:pointer}
-h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;margin:0;color:#0E1A2E}
-[id]{scroll-margin-top:84px}
-a:focus-visible,button:focus-visible{outline:3px solid #1F4FD8;outline-offset:3px;border-radius:8px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
-.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #E3E9F2}
-.nav .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
-.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}
-.links{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:15px}
-.links a{color:#0E1A2E}.links a:hover{color:#1F4FD8;text-decoration:none}
-.lang{display:flex;border:1px solid #0E1A2E;border-radius:8px;overflow:hidden}
-.lang button{border:0;padding:8px 14px;min-height:44px;font-size:14px;font-weight:600;background:transparent;color:#0E1A2E}
-.lang button.on{background:#0E1A2E;color:#fff}
-.hero{background:linear-gradient(180deg,#fff 0%,#EAF1FF 100%)}
-.hero .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center;justify-content:space-between;padding-top:56px;padding-bottom:56px}
-.eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1F4FD8}
-h1{font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-.03em;margin-top:18px}
-.lead{font-size:20px;color:#33415C;margin:26px 0 0;max-width:600px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:600;border:1.5px solid #0E1A2E;color:#0E1A2E;transition:transform .15s}
-.btn:hover{transform:translateY(-1px);text-decoration:none}
-.btn.pri{background:#1F4FD8;border-color:#1F4FD8;color:#fff}
-.photo{background:#fff;border:1px solid #DCE6F5;border-radius:22px;padding:12px;box-shadow:0 20px 50px rgba(31,79,216,.14)}
-.photo img{display:block;width:320px;height:427px;max-width:100%;object-fit:cover;border-radius:14px}
-.facts{display:flex;flex-wrap:wrap;background:#fff;border:1px solid #DCE6F5;border-radius:16px;box-shadow:0 8px 24px rgba(31,79,216,.07);margin-bottom:64px}
-.fact{flex:1 1 280px;padding:26px 30px;border-right:1px solid #E3E9F2}
-.fact b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px}
-.fact span{font-size:14px;color:#4A566B}
-.sec{padding-top:96px}
-.num{font-size:14px;font-weight:600;letter-spacing:.08em;color:#1F4FD8}
-h2{font-size:40px;letter-spacing:-.02em;margin-top:6px}
-.about{display:flex;flex-wrap:wrap;gap:24px 64px}
-.about p{margin:0 0 16px;color:#28344A;font-size:18px;max-width:700px}
-.note{color:#4A566B;margin:10px 0 0}
-.card{background:#fff;border:1px solid #E3E9F2;border-radius:20px;padding:36px;box-shadow:0 1px 2px rgba(14,26,46,.04),0 12px 32px rgba(14,26,46,.05);margin-top:28px;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(14,26,46,.05),0 22px 44px rgba(14,26,46,.10)}
-.row{display:flex;flex-wrap:wrap;gap:24px 48px}
-.col{flex:1 1 360px;min-width:0}.col2{flex:1 1 460px;min-width:0}
-.pl{font-size:13px;font-weight:600;letter-spacing:.08em;color:#1F4FD8}
-.card h3{font-size:32px;letter-spacing:-.01em;margin-top:4px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.tag{background:#E8EEFD;color:#1A3FA8;font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px}
-.card p{margin:0;color:#28344A}.card p+p{margin-top:12px}
-.shots{display:flex;flex-wrap:wrap;gap:20px;margin-top:28px;align-items:flex-start}
-.shot{flex:1 1 460px;min-width:0;margin:0}
-.frame{border:1px solid #E3E9F2;border-radius:12px;overflow:hidden;background:#fff}
-.bar{height:26px;background:#E9EEF6;display:flex;align-items:center;gap:6px;padding:0 12px}
-.bar i{width:8px;height:8px;border-radius:50%;background:#BCC6D6}
-.frame button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
-.frame img{width:100%;height:auto;display:block;transition:transform .35s}
-.frame:hover img{transform:scale(1.02)}
-figcaption{font-size:14px;color:#4A566B;margin-top:10px}
-.whatif{flex:0 1 320px;min-width:260px;background:#F8FAFD;border-radius:14px;padding:22px}
-.discs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.discs button{border:1.5px solid #1F4FD8;border-radius:10px;padding:10px 16px;min-height:44px;font-size:15px;font-weight:600;background:#fff;color:#1F4FD8}
-.discs button.on{background:#1F4FD8;color:#fff}
-.kpi{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid #E3E9F2}
-.kpi:last-of-type{border:0}.kpi span{color:#4A566B;font-size:15px}.kpi strong{font-family:'Space Grotesk',sans-serif;font-size:24px}
-.small{font-size:13px;color:#4A566B;margin:10px 0 0}
-.two{display:flex;flex-wrap:wrap;gap:28px}.two .card{flex:1 1 440px;min-width:0;padding:32px}.two .card h3{font-size:26px}
-.skills{display:flex;flex-wrap:wrap;gap:20px;margin-top:28px}
-.sk{flex:1 1 440px;min-width:0;background:#fff;border:1px solid #E3E9F2;border-radius:16px;padding:24px}
-.sk h3{font-size:19px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{background:#F8FAFD;border:1px solid #E3E9F2;color:#28344A;font-size:13.5px;padding:4px 10px;border-radius:8px}
-.certs{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;align-items:center}
-.certs .img{flex:0 1 700px;min-width:0;background:#FAFAF7;border:1px solid #E3E9F2;border-radius:16px;padding:20px}
-.certs .img img{display:block;width:100%;max-width:655px;height:auto}
-.certs ul{flex:1 1 320px;list-style:none;margin:0;padding:0}
-.certs li{padding:14px 0;border-bottom:1px solid #E3E9F2}.certs li b{display:block}.certs li span{color:#4A566B;font-size:14px}
-.contact{margin:96px 0 80px;background:#E6EEFF;border:1px solid #D3E0FA;border-radius:22px;padding:56px 48px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
-.contact p{margin:10px 0 0;color:#33415C}
-#zoom{display:none;position:fixed;inset:0;z-index:50;background:rgba(14,26,46,.9);align-items:center;justify-content:center;padding:56px 24px 24px}
-#zoom.open{display:flex}
-#zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff}
-#zoom button{position:absolute;top:12px;right:16px;min-height:44px;border:0;border-radius:10px;background:#fff;color:#0E1A2E;font-size:15px;font-weight:600;padding:0 16px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media (max-width:640px){.wrap{padding:0 20px}.card{padding:24px}.contact{padding:36px 24px}h2{font-size:32px}.fact{border-right:0;border-bottom:1px solid #E3E9F2}}
-.detail{margin-top:30px;padding-top:26px;border-top:1px solid #E3E9F2;display:grid;gap:28px}
-.detail h4{font-size:17px;margin:0 0 10px;letter-spacing:-.005em}
-.vid{border:1px solid #E3E9F2;border-radius:12px;overflow:hidden;background:#EEF2F8}.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#EEF2F8}
-.dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
-.detail ul{margin:0;padding-left:20px;color:#28344A}.detail li{margin:7px 0;font-size:15px}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>From Data to Intelligence. | Business Intelligence, Data Analytics &amp; AI</title>
+<meta name="description" content="SAP Certified Data Analyst from Düsseldorf. Power BI and SAP Analytics Cloud dashboards, analytics and AI. From Data to Intelligence.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; media-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#09090B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="From Data to Intelligence.">
+<meta property="og:description" content="Business Intelligence · Data Analytics · Artificial Intelligence">
+<meta property="og:image" content="https://karimelhaeis-stack.github.io/img/og-aurora.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Data Journey"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="From Data to Intelligence."><meta name="twitter:description" content="Business Intelligence · Data Analytics · Artificial Intelligence">
+<link rel="canonical" href="https://karimelhaeis-stack.github.io/">
+<meta property="og:url" content="https://karimelhaeis-stack.github.io/">
+<meta property="og:image:alt" content="From Data to Intelligence. Business Intelligence, Data Analytics, Artificial Intelligence">
+<meta name="twitter:image" content="https://karimelhaeis-stack.github.io/img/og-aurora.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2309090B'/%3E%3Cpath d='M8 46c8-2 12-12 18-12s8 8 14 4 8-16 16-22' fill='none' stroke='%23E34B65' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='56' cy='16' r='4.5' fill='%23F5F0F2'/%3E%3C/svg%3E">
+<script src="theme-init.js"></script>
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"From Data to Intelligence.","description":"Business Intelligence, Data Analytics and AI portfolio","inLanguage":["en","de"]}</script>
 </head>
 <body>
-<div class="nav"><div class="wrap"><div class="brand">Karim El Haeis</div>
-<div class="links"><a href="#about" data-t="navAbout"></a><a href="#projects" data-t="navProjects"></a><a href="#skills" data-t="navSkills"></a><a href="#contact" data-t="navContact"></a>
-<div class="lang"><button id="bEn" aria-label="English">EN</button><button id="bDe" aria-label="Deutsch">DE</button></div></div></div></div>
-
-<div class="hero"><div class="wrap">
-<div style="flex:1 1 520px;min-width:0"><div class="eyebrow">Düsseldorf, Germany</div><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
-<div class="btns"><a class="btn pri" href="#projects" data-t="ctaProjects"></a><a class="btn" href="https://github.com/karimelhaeis-stack">GitHub</a><a class="btn" href="https://www.linkedin.com/in/karim-el-haeis-97829b260/">LinkedIn</a></div></div>
-<div class="photo"><img src="img/photo.jpg" alt="" id="photo" width="320" height="427"></div>
-</div></div>
-<div class="wrap"><div class="facts" id="facts" style="margin-top:0;transform:translateY(0)"></div></div>
-
-<main class="wrap">
-<section id="about" class="about" style="padding-top:32px"><div style="flex:0 1 300px;min-width:200px"><div class="num">01</div><h2 data-t="aboutTitle"></h2></div><div style="flex:1 1 460px;min-width:0"><p data-t="about1"></p><p data-t="about2"></p><div class="pl" style="margin-top:28px" data-t="intTitle"></div><div class="tags" id="interests"></div></div></section>
-
-<section id="projects" class="sec"><div class="num">02</div><h2 data-t="projTitle"></h2><p class="note" data-t="projNote"></p>
-
-<article class="card"><div class="row"><div class="col"><div class="pl"><span data-t="projLabel"></span> 1</div><h3>EV Market Analysis 2024</h3><div class="tags" data-tags="evTags"></div><p style="margin-top:18px;font-size:15px"><a href="https://github.com/karimelhaeis-stack/EV-Market-Analysis-IBCS-PowerBI"><span data-t="repo"></span> →</a></p></div><div class="col2"><p data-t="ev1"></p><p data-t="ev2"></p></div></div>
-<div class="shots"><figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><button data-zoom="img/ev1.jpg"><img src="img/ev1.jpg" data-alt="evAlt1" alt=""></button></div><figcaption data-t="evCap1"></figcaption></figure>
-<figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><button data-zoom="img/ev2.jpg"><img src="img/ev2.jpg" data-alt="evAlt2" alt=""></button></div><figcaption data-t="evCap2"></figcaption></figure></div></article>
-
-<article class="card"><div class="row"><div class="col"><div class="pl"><span data-t="projLabel"></span> 2</div><h3>Sales Analytics &amp; What-If</h3><div class="tags" data-tags="saTags"></div><p style="margin-top:18px;font-size:15px"><a href="https://github.com/karimelhaeis-stack/Sales-Analytics-What-If"><span data-t="repo"></span> →</a></p></div><div class="col2"><p data-t="sa1"></p></div></div>
-<div class="shots"><div class="whatif"><div style="font-size:14px;font-weight:600" data-t="discLabel"></div><div class="discs" id="discs"></div><div style="margin-top:22px"><div class="kpi"><span data-t="kSales"></span><strong id="k1"></strong></div><div class="kpi"><span data-t="kProfit"></span><strong id="k2"></strong></div><div class="kpi"><span data-t="kMargin"></span><strong id="k3"></strong></div></div><p class="small" data-t="saNote"></p></div>
-<figure class="shot" style="flex:1 1 520px"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><button id="saBtn"><img id="saImg" src="img/sales1.jpg" data-alt="saAlt" alt=""></button></div></figure></div></article>
-
-<article class="card"><div class="row"><div class="col"><div class="pl"><span data-t="projLabel"></span> 3</div><h3>Uber Ride Analytics</h3><div class="tags" data-tags="ubTags"></div><p style="margin-top:18px" data-t="ub1"></p><p data-t="ub2"></p><p style="margin-top:18px;font-size:15px"><a href="https://github.com/karimelhaeis-stack/Uber-ride-analytics-Powerbi"><span data-t="repo"></span> →</a></p></div>
-<figure class="col2" style="margin:0"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><button data-zoom="img/uber.jpg"><img src="img/uber.jpg" data-alt="ubAlt" alt=""></button></div></figure></div></article>
-
-<div class="two"><article class="card"><div class="pl"><span data-t="projLabel"></span> 4</div><h3>Walmart Sales Analytics</h3><div class="tags"><span class="tag">Power BI</span></div><p style="margin-top:16px" data-t="wm"></p><p class="small" data-t="soon"></p><p style="margin-top:12px;font-size:15px"><a href="https://github.com/karimelhaeis-stack/Walmart-Sales-Analytics"><span data-t="repo"></span> →</a></p></article>
-<article class="card"><div class="pl"><span data-t="projLabel"></span> 5</div><h3>SAP Analytics Cloud Reporting</h3><div class="tags"><span class="tag">SAP Analytics Cloud</span></div><p style="margin-top:16px" data-t="sac"></p><p class="small" data-t="soon"></p><p style="margin-top:12px;font-size:15px"><a href="https://github.com/karimelhaeis-stack/SAP-Analytics-Cloud-Reporting"><span data-t="repo"></span> →</a></p></article></div>
-<article class="card" id="dashboard-analytics"><div class="row"><div class="col"><div class="pl"><span data-t="projLabel"></span> 7</div><h3>Dashboard Analytics</h3><div class="tags" data-tags="frTags"></div><p style="margin-top:18px;font-size:15px;color:#4A566B" data-t="frRepo"></p></div><div class="col2"><p data-t="frIntro"></p><p class="small" data-t="frNote"></p></div></div>
-<div class="detail"><div><h4 data-t="frVidH"></h4><div class="vid"><video controls preload="none" playsinline poster="img/dashboard-analytics-poster.jpg"><source src="video/dashboard-analytics.mp4" type="video/mp4"><span data-t="frVidFb"></span></video></div></div>
-<div class="dcols"><div><h4 data-t="frFeatH"></h4><ul data-list="frFeat"></ul></div><div><h4 data-t="frDataH"></h4><ul data-list="frData"></ul></div><div><h4 data-t="frProcH"></h4><ul data-list="frProc"></ul></div><div><h4 data-t="frLimH"></h4><ul data-list="frLim"></ul></div></div></div></article>
-</section>
-
-<section id="skills" class="sec"><div class="num">03</div><h2 data-t="skillsTitle"></h2><div class="skills" id="skills-list"></div></section>
-
-<section class="sec"><div class="num">04</div><h2 data-t="certTitle"></h2><div class="certs"><div class="img"><img src="img/certs.png" data-alt="certAlt" alt=""></div><ul id="certs-list"></ul></div></section>
-
-<section id="contact" class="contact"><div><h2 data-t="contactTitle"></h2><p>Düsseldorf, Germany</p></div><div class="btns" style="margin:0"><a class="btn pri" href="https://www.linkedin.com/in/karim-el-haeis-97829b260/">LinkedIn</a><a class="btn" href="https://github.com/karimelhaeis-stack">GitHub</a></div></section>
+<a class="skip" id="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="wrap in">
+  <a class="logo" href="#home" aria-label="Data Journey"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 22c4-1 6-8 9-8s4 5 7 2 4-9 10-12"/><circle cx="29" cy="4.5" r="2" fill="currentColor" stroke="none"/></svg><span id="wm">Data Journey</span></a>
+  <nav aria-label="Main"><ul class="menu" id="menu"></ul></nav>
+  <div class="tools">
+    <div class="lang" role="group"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="de" lang="de">DE</button></div>
+    <button class="theme-btn" type="button" id="themeBtn" aria-pressed="true"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg></button>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</div></header>
+<main id="main">
+  <section class="hero" id="home" aria-labelledby="h1">
+    <canvas id="terrain" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero-in" id="hero"><div><span class="badge">SAP Certified Data Analyst</span><h1 id="h1">From Data<em>to Intelligence.</em></h1></div><div class="hero-foot"><div><p class="sub">Turning complexity into clarity.</p><p class="pos">Business Intelligence · Data Analytics · Artificial Intelligence</p></div><div class="cta"><a class="btn p" href="#work">Explore My Work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="#services">Discover Expertise</a></div></div></div>
+  </section>
+  <section class="sec" id="services"><div class="wrap" id="svBox"></div></section>
+  <section class="sec" id="work"><div class="wrap" id="wkBox"></div></section>
+  <section class="sec about" id="about"><div class="wrap" id="abBox"></div></section>
+  <section class="sec contact" id="contact"><div class="wrap" id="ctBox"></div></section>
 </main>
-
-<div id="zoom" role="dialog" aria-modal="true"><button id="zc"></button><img id="zi" alt=""></div>
-
-<script>
-const D={"en": {"t": {"navAbout": "About", "navProjects": "Projects", "navSkills": "Skills", "navContact": "Contact", "h1": "Data Analyst for SAP Analytics Cloud and Power BI", "lead": "I build interactive dashboards, data models and KPI reports in SAP Analytics Cloud and Microsoft Power BI, and use generative AI to speed up development and quality assurance.", "ctaProjects": "See projects", "photoAlt": "Portrait of Karim El Haeis", "aboutTitle": "About me", "about1": "I am a Data Analyst with hands-on experience in Microsoft Power BI and SAP Analytics Cloud and a strong focus on Data & Business Intelligence. I am certified in SAP Analytics Cloud and use generative AI to support the development, optimization and quality assurance of analytics solutions.", "about2": "I also have experience in the further development of internal BI and analytics platforms. My professional interest lies in SAP Datasphere, SAP Joule and the integration of innovative AI technologies into data-driven business processes.", "projTitle": "Selected projects", "projNote": "Portfolio and demo projects, not client implementations. Click a screenshot to enlarge it.", "projLabel": "PROJECT", "repo": "View repository on GitHub", "zoom": "Enlarge screenshot", "close": "Close", "zoomAlt": "Enlarged dashboard screenshot", "ev1": "A two-page report that leads stakeholders from the market overview to technical benchmarking. Page 1 compares brands on efficiency (Wh/km), price and model count. Page 2 measures the KPIs against the global market average with variance charts, a manufacturer map and a model table with in-cell bars.", "ev2": "Benchmarks are built with CALCULATE and ALL, so they stay fixed when a regional slicer changes. Custom measures include Price_Per_Range and Range Var %. The layout follows IBCS, combining graphomate visuals with native Power BI.", "evAlt1": "EV Market Analysis, page 1: brand efficiency, model counts and price comparison", "evAlt2": "EV Market Analysis, page 2: range benchmark, manufacturer map and model table", "evCap1": "Page 1: strategic market overview", "evCap2": "Page 2: technical benchmarking", "sa1": "A sales dashboard with an integrated What-If scenario. A discount parameter changes adjusted sales, adjusted profit and profit margin, so alternative outcomes can be compared directly.", "discLabel": "Discount in the dashboard", "kSales": "Adjusted sales", "kProfit": "Adjusted profit", "kMargin": "Adjusted profit margin", "saNote": "Values as shown in the four dashboard states.", "saAlt": "Sales Analytics dashboard with the selected discount applied", "ub1": "A Power BI dashboard on ride performance: bookings, revenue and distance, analysed by month, hour, vehicle type and pickup location. KPIs such as Total Revenue and Total Rides are DAX measures.", "ub2": "Built on a public Kaggle dataset, adapted for analysis and visualization.", "ubAlt": "Ride analytics dashboard with KPI cards and charts by month, hour, pickup location and vehicle type", "wm": "A Power BI project on retail sales performance: sales KPIs, trends and comparisons in an interactive report.", "sac": "A reporting view in SAP Analytics Cloud that brings sales and financial information together, with a structured presentation of key business metrics.", "soon": "Screenshot to follow.", "skillsTitle": "Skills", "certTitle": "Certification and training", "certAlt": "SAP certification Data Analyst – SAP Analytics Cloud and course completions for SAP Business Data Cloud, Joule Studio and SAP Business AI Platform", "contactTitle": "Let's connect", "intTitle": "Interests", "sp1": "An interactive dashboard on profit margin for a fictional online fashion store. Pick a month and the margin, status (At Risk, Watch, Healthy), KPIs, signals and product table update. A driver view shows which products lifted or dragged the margin, and your own CSV or Excel file can be loaded in the browser.", "spLink": "Open live demo", "spNote": "Demo with sample data, not a client project.", "frNote": "Prototype, not for production use. The live dashboard is not public; the video shows it.", "pp1": "An interactive dashboard for a fictional automotive assembly plant with five lines and three shifts. It shows OEE against line targets, an OEE loss waterfall, a downtime Pareto, a control chart for paint film thickness, scrap cost by defect, station cycle time against scrap, and inbound supplier delivery. Filter by month, line and shift; the summary sentence updates with the selection.", "ppNote": "Demo with generated sample data, not a client project.", "frIntro": "An interactive revenue dashboard for a fictional European freight forwarder, developed together with Claude. Demo project with synthetic data, not a client project.", "frRepo": "Repository: link follows", "frVidH": "Video (78 seconds, no sound)", "frFeatH": "What it does", "frDataH": "Data and technology", "frProcH": "Process and checks", "frLimH": "Limits", "frVidFb": "Your browser cannot play this video."}, "facts": [{"title": "SAP Certified Data Analyst", "text": "SAP Analytics Cloud, 2026"}, {"title": "5 dashboard projects", "text": "Power BI and SAP Analytics Cloud, on GitHub"}, {"title": "IBCS reporting", "text": "With graphomate and native Power BI"}], "skills": [{"title": "SAP Analytics & BI", "chips": [{"l": "SAP Analytics Cloud (SAP-certified)"}, {"l": "Story & dashboard development"}, {"l": "KPI reporting"}, {"l": "Data visualization"}, {"l": "Data modeling"}, {"l": "What-if scenario analysis"}, {"l": "SAP BW/4HANA queries"}, {"l": "SAP Datasphere"}, {"l": "SAP Joule"}]}, {"title": "Power BI & Data Analytics", "chips": [{"l": "Power Query"}, {"l": "DAX"}, {"l": "Dashboard development"}, {"l": "Data modeling & preparation"}, {"l": "Data analysis"}, {"l": "KPI reporting"}, {"l": "Microsoft Excel"}, {"l": "SQL (basic)"}]}, {"title": "AI & Analytics Development", "chips": [{"l": "Generative AI"}, {"l": "Prompt engineering"}, {"l": "AI-assisted software development"}, {"l": "Analytics solution design"}, {"l": "Debugging"}, {"l": "Testing"}, {"l": "Quality assurance"}]}, {"title": "Working methods", "chips": [{"l": "Agile project management"}, {"l": "Jira"}, {"l": "Presentation skills"}, {"l": "MS Office"}]}], "certs": [{"name": "Data Analyst – SAP Analytics Cloud", "kind": "SAP Certification, 2026"}, {"name": "Positioning SAP Business Data Cloud", "kind": "SAP course completion, 2026"}, {"name": "Introducing Joule Studio", "kind": "SAP course completion, 2026"}, {"name": "Introducing SAP Business AI Platform", "kind": "SAP course completion, 2026"}], "evTags": [{"l": "Power BI"}, {"l": "IBCS"}, {"l": "graphomate"}, {"l": "DAX"}], "saTags": [{"l": "Power BI"}, {"l": "What-If"}, {"l": "KPI reporting"}], "ubTags": [{"l": "Power BI"}, {"l": "DAX"}, {"l": "Kaggle dataset"}], "interests": ["SAP Analytics Cloud", "Microsoft Power BI", "AI and generative AI"], "spTags": [{"l": "KPI Dashboard"}, {"l": "Profit Margin"}, {"l": "Driver Analysis"}, {"l": "JavaScript"}, {"l": "CSV / Excel Import"}], "frTags": [{"l": "KPI Dashboard"}, {"l": "JavaScript"}, {"l": "SVG"}, {"l": "Cohort Analysis"}, {"l": "What-If Forecast"}], "ppTags": [{"l": "KPI Dashboard"}, {"l": "OEE"}, {"l": "SPC Control Chart"}, {"l": "Pareto Analysis"}, {"l": "JavaScript"}], "frFeat": ["Monthly KPIs, compared with the previous month or the same month last year", "Revenue by service and by region (DACH, Nordics, UK & Ireland, Benelux)", "On-time delivery and reasons for late shipments", "New shippers by channel", "Cohort retention", "Customer concentration and “Accounts to watch”", "Forecast sliders: what-if scenarios against the plan"], "frData": ["36 months of generated sample data (Jan 2024 to Dec 2026)", "Shippers are named “Shipper A” to “Shipper L”; no real companies or customers", "Plain JavaScript and SVG in a single HTML file, no chart library, light design", "Video rendered automatically with Playwright and ffmpeg"], "frProc": ["Developed together with Claude: I set the requirements and gave ongoing feedback, Claude wrote the code.", "Data audit over 72 views (36 months × 2 comparison modes).", "The audit found one data error: revenue of individual shippers could exceed the revenue of their service. It was fixed.", "After the fix: 0 violations and no page errors."], "frLim": ["Prototype with synthetic data, not a client project, not for production use.", "No security review was carried out.", "Simplifications: churn of about 3.6% per month, a narrow funnel, formula-based cohort curves and a constant plan target."]}, "de": {"t": {"navAbout": "Über mich", "navProjects": "Projekte", "navSkills": "Kenntnisse", "navContact": "Kontakt", "h1": "Data Analyst für SAP Analytics Cloud und Power BI", "lead": "Ich entwickle interaktive Dashboards, Datenmodelle und KPI-Reports in SAP Analytics Cloud und Microsoft Power BI und setze generative KI ein, um Entwicklung und Qualitätssicherung zu beschleunigen.", "ctaProjects": "Projekte ansehen", "photoAlt": "Porträt von Karim El Haeis", "aboutTitle": "Über mich", "about1": "Ich bin Data Analyst mit praktischer Erfahrung in Microsoft Power BI und SAP Analytics Cloud und einem ausgeprägten Fokus auf Data & Business Intelligence. Ich bin in SAP Analytics Cloud zertifiziert und setze generative KI ein, um Entwicklung, Optimierung und Qualitätssicherung von Analytics-Lösungen zu unterstützen.", "about2": "Außerdem habe ich Erfahrung in der Weiterentwicklung interner BI- und Analytics-Plattformen. Mein fachliches Interesse gilt SAP Datasphere, SAP Joule sowie der Integration innovativer KI-Technologien in datengetriebene Geschäftsprozesse.", "projTitle": "Ausgewählte Projekte", "projNote": "Portfolio- und Demo-Projekte, keine Kundenimplementierungen. Ein Klick auf einen Screenshot vergrößert ihn.", "projLabel": "PROJEKT", "repo": "Repository auf GitHub ansehen", "zoom": "Screenshot vergrößern", "close": "Schließen", "zoomAlt": "Vergrößerter Dashboard-Screenshot", "ev1": "Ein zweiseitiger Report, der Entscheider vom Marktüberblick zum technischen Benchmarking führt. Seite 1 vergleicht Marken nach Effizienz (Wh/km), Preis und Modellanzahl. Seite 2 misst die Kennzahlen am globalen Marktdurchschnitt, mit Abweichungsdiagrammen, Herstellerkarte und Modelltabelle mit In-Cell-Balken.", "ev2": "Die Benchmarks nutzen CALCULATE und ALL und bleiben daher stabil, wenn ein regionaler Slicer geändert wird. Eigene Measures sind unter anderem Price_Per_Range und Range Var %. Das Layout folgt IBCS und kombiniert graphomate-Visuals mit nativem Power BI.", "evAlt1": "EV Market Analysis, Seite 1: Markeneffizienz, Modellanzahl und Preisvergleich", "evAlt2": "EV Market Analysis, Seite 2: Reichweiten-Benchmark, Herstellerkarte und Modelltabelle", "evCap1": "Seite 1: strategischer Marktüberblick", "evCap2": "Seite 2: technisches Benchmarking", "sa1": "Ein Vertriebs-Dashboard mit integriertem What-If-Szenario. Ein Rabatt-Parameter verändert bereinigten Umsatz, bereinigten Gewinn und Gewinnmarge, sodass sich alternative Ergebnisse direkt vergleichen lassen.", "discLabel": "Rabatt im Dashboard", "kSales": "Bereinigter Umsatz", "kProfit": "Bereinigter Gewinn", "kMargin": "Bereinigte Gewinnmarge", "saNote": "Werte wie in den vier Dashboard-Zuständen angezeigt.", "saAlt": "Sales-Analytics-Dashboard mit dem gewählten Rabatt", "ub1": "Ein Power-BI-Dashboard zur Fahrtenleistung: Buchungen, Umsatz und Distanz, analysiert nach Monat, Uhrzeit, Fahrzeugtyp und Abholort. Kennzahlen wie Total Revenue und Total Rides sind DAX-Measures.", "ub2": "Basiert auf einem öffentlichen Kaggle-Datensatz, der für Analyse und Visualisierung angepasst wurde.", "ubAlt": "Ride-Analytics-Dashboard mit KPI-Karten und Diagrammen nach Monat, Uhrzeit, Abholort und Fahrzeugtyp", "wm": "Ein Power-BI-Projekt zur Vertriebsleistung im Handel: Umsatz-KPIs, Trends und Vergleiche in einem interaktiven Report.", "sac": "Eine Reporting-Ansicht in SAP Analytics Cloud, die Vertriebs- und Finanzdaten zusammenführt und zentrale Kennzahlen strukturiert darstellt.", "soon": "Screenshot folgt.", "skillsTitle": "Kenntnisse", "certTitle": "Zertifizierung und Weiterbildung", "certAlt": "SAP-Zertifizierung Data Analyst – SAP Analytics Cloud und Kursabschlüsse zu SAP Business Data Cloud, Joule Studio und SAP Business AI Platform", "contactTitle": "Lass uns vernetzen", "intTitle": "Interessen", "sp1": "Ein interaktives Dashboard zur Gewinnmarge eines fiktiven Online-Modehändlers. Wählt man einen Monat, aktualisieren sich Marge, Status (At Risk, Watch, Healthy), KPIs, Signale und Produkttabelle. Eine Treiber-Ansicht zeigt, welche Produkte die Marge gehoben oder gedrückt haben; eigene CSV- oder Excel-Dateien lassen sich im Browser laden.", "spLink": "Live-Demo öffnen", "spNote": "Demo mit Beispieldaten, kein Kundenprojekt.", "frNote": "Prototyp, nicht für den Produktivbetrieb. Das Live-Dashboard ist nicht öffentlich; das Video zeigt es.", "pp1": "Ein interaktives Dashboard für ein fiktives Automobil-Montagewerk mit fünf Linien und drei Schichten. Es zeigt OEE gegen Linienziele, ein OEE-Verlust-Wasserfalldiagramm, ein Stillstands-Pareto, eine Regelkarte für die Lackschichtdicke, Ausschusskosten nach Fehlerart, Taktzeit gegen Ausschuss je Station und die Lieferleistung der Zulieferer. Filterbar nach Monat, Linie und Schicht; der Zusammenfassungssatz passt sich der Auswahl an.", "ppNote": "Demo mit generierten Beispieldaten, kein Kundenprojekt.", "frIntro": "Ein interaktives Umsatz-Dashboard für einen fiktiven europäischen Spediteur, zusammen mit Claude entwickelt. Demo-Projekt mit synthetischen Daten, kein Kundenprojekt.", "frRepo": "Repository: Link folgt", "frVidH": "Video (78 Sekunden, ohne Ton)", "frFeatH": "Funktionen", "frDataH": "Daten und Technik", "frProcH": "Prozess und Prüfung", "frLimH": "Grenzen", "frVidFb": "Dein Browser kann dieses Video nicht abspielen."}, "facts": [{"title": "SAP Certified Data Analyst", "text": "SAP Analytics Cloud, 2026"}, {"title": "5 Dashboard-Projekte", "text": "Power BI und SAP Analytics Cloud, auf GitHub"}, {"title": "IBCS-Reporting", "text": "Mit graphomate und nativem Power BI"}], "skills": [{"title": "SAP Analytics & BI", "chips": [{"l": "SAP Analytics Cloud (SAP-zertifiziert)"}, {"l": "Story- & Dashboard-Entwicklung"}, {"l": "KPI-Reporting"}, {"l": "Datenvisualisierung"}, {"l": "Datenmodellierung"}, {"l": "What-if-Szenarioanalyse"}, {"l": "SAP-BW/4HANA-Queries"}, {"l": "SAP Datasphere"}, {"l": "SAP Joule"}]}, {"title": "Power BI & Data Analytics", "chips": [{"l": "Power Query"}, {"l": "DAX"}, {"l": "Dashboard-Entwicklung"}, {"l": "Datenmodellierung & -aufbereitung"}, {"l": "Datenanalyse"}, {"l": "KPI-Reporting"}, {"l": "Microsoft Excel"}, {"l": "SQL (Grundkenntnisse)"}]}, {"title": "KI & Analytics-Entwicklung", "chips": [{"l": "Generative KI"}, {"l": "Prompt Engineering"}, {"l": "KI-gestützte Softwareentwicklung"}, {"l": "Analytics-Solution-Design"}, {"l": "Debugging"}, {"l": "Testing"}, {"l": "Qualitätssicherung"}]}, {"title": "Arbeitsweise", "chips": [{"l": "Agiles Projektmanagement"}, {"l": "Jira"}, {"l": "Präsentationstechnik"}, {"l": "MS Office"}]}], "certs": [{"name": "Data Analyst – SAP Analytics Cloud", "kind": "SAP-Zertifizierung, 2026"}, {"name": "Positioning SAP Business Data Cloud", "kind": "SAP-Kursabschluss, 2026"}, {"name": "Introducing Joule Studio", "kind": "SAP-Kursabschluss, 2026"}, {"name": "Introducing SAP Business AI Platform", "kind": "SAP-Kursabschluss, 2026"}], "evTags": [{"l": "Power BI"}, {"l": "IBCS"}, {"l": "graphomate"}, {"l": "DAX"}], "saTags": [{"l": "Power BI"}, {"l": "What-If"}, {"l": "KPI reporting"}], "ubTags": [{"l": "Power BI"}, {"l": "DAX"}, {"l": "Kaggle dataset"}], "interests": ["SAP Analytics Cloud", "Microsoft Power BI", "KI und generative KI"], "spTags": [{"l": "KPI-Dashboard"}, {"l": "Gewinnmarge"}, {"l": "Treiber-Analyse"}, {"l": "JavaScript"}, {"l": "CSV-/Excel-Import"}], "frTags": [{"l": "KPI-Dashboard"}, {"l": "JavaScript"}, {"l": "SVG"}, {"l": "Kohortenanalyse"}, {"l": "What-if-Prognose"}], "ppTags": [{"l": "KPI-Dashboard"}, {"l": "OEE"}, {"l": "SPC-Regelkarte"}, {"l": "Pareto-Analyse"}, {"l": "JavaScript"}], "frFeat": ["Monats-KPIs mit Vergleich zum Vormonat oder zum Vorjahresmonat", "Umsatz nach Service und Region (DACH, Nordics, UK & Ireland, Benelux)", "Pünktlichkeit und Verspätungsgründe", "Neue Versender nach Kanal", "Kohorten-Kundenbindung", "Kundenkonzentration und „Accounts to watch“", "Prognose-Regler: Was-wäre-wenn-Szenarien gegen den Plan"], "frData": ["36 Monate erzeugte Beispieldaten (Jan 2024 bis Dez 2026)", "Die Versender heißen „Shipper A“ bis „Shipper L“; keine echten Firmen oder Kunden", "Reines JavaScript und SVG in einer einzigen HTML-Datei, keine Diagramm-Bibliothek, helles Design", "Video automatisch mit Playwright und ffmpeg gerendert"], "frProc": ["Zusammen mit Claude entwickelt: Ich habe die Anforderungen vorgegeben und laufend Feedback gegeben, Claude hat den Code geschrieben.", "Daten-Audit über 72 Ansichten (36 Monate × 2 Vergleichsmodi).", "Der Audit fand einen Datenfehler: Umsätze einzelner Versender überstiegen den Umsatz ihres Service. Er wurde behoben.", "Danach: 0 Verstöße und keine Seitenfehler."], "frLim": ["Prototyp mit synthetischen Daten, kein Kundenprojekt, nicht für den Produktivbetrieb.", "Es wurde keine Sicherheitsprüfung durchgeführt.", "Vereinfachungen: Churn von etwa 3,6 % pro Monat, ein schmaler Funnel, formelbasierte Kohortenkurven und ein konstantes Planziel."]}};
-const ROWS=[['0 %','2,57M','1,94M','0,75'],['10 %','2,31M','1,68M','0,73'],['18 %','2,10M','1,47M','0,70'],['27 %','1,87M','1,24M','0,66']];
-let lang='en', di=0;
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-function render(){
-  const L=D[lang],t=L.t;document.documentElement.lang=lang;
-  $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
-  $$('[data-alt]').forEach(e=>e.alt=t[e.dataset.alt]);
-  $('#photo').alt=t.photoAlt;$('#zc').textContent=t.close;$('#zi').alt=t.zoomAlt;
-  $$('[data-zoom],#saBtn').forEach(e=>e.setAttribute('aria-label',t.zoom));
-  $$('[data-tags]').forEach(e=>e.innerHTML=L[e.dataset.tags].map(x=>'<span class="tag">'+x.l+'</span>').join(''));
-  $$('[data-list]').forEach(e=>e.innerHTML=L[e.dataset.list].map(x=>'<li>'+x+'</li>').join(''));
-  $('#interests').innerHTML=L.interests.map(x=>'<span class="tag">'+x+'</span>').join('');
-  $('#facts').innerHTML=L.facts.map(f=>'<div class="fact"><b>'+f.title+'</b><span>'+f.text+'</span></div>').join('');
-  $('#skills-list').innerHTML=L.skills.map(g=>'<div class="sk"><h3>'+g.title+'</h3><div class="chips">'+g.chips.map(c=>'<span class="chip">'+c.l+'</span>').join('')+'</div></div>').join('');
-  $('#certs-list').innerHTML=L.certs.map(c=>'<li><b>'+c.name+'</b><span>'+c.kind+'</span></li>').join('');
-  $('#bEn').className=lang==='en'?'on':'';$('#bDe').className=lang==='de'?'on':'';
-  $('#discs').innerHTML=ROWS.map((r,k)=>'<button data-d="'+k+'" class="'+(k===di?'on':'')+'">'+r[0]+'</button>').join('');
-  $$('#discs button').forEach(b=>b.onclick=()=>{di=+b.dataset.d;render()});
-  const f=s=>lang==='de'?s:s.replace(/,/g,'.');
-  $('#k1').textContent=f(ROWS[di][1]);$('#k2').textContent=f(ROWS[di][2]);$('#k3').textContent=f(ROWS[di][3]);
-  $('#saImg').src='img/sales'+(di+1)+'.jpg';
-}
-function openZ(src){$('#zi').src=src;$('#zoom').classList.add('open');$('#zc').focus()}
-function closeZ(){$('#zoom').classList.remove('open')}
-$$('[data-zoom]').forEach(b=>b.onclick=()=>openZ(b.dataset.zoom));
-$('#saBtn').onclick=()=>openZ($('#saImg').src);
-$('#zoom').onclick=closeZ;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeZ()});
-$('#bEn').onclick=()=>{lang='en';render()};$('#bDe').onclick=()=>{lang='de';render()};
-render();
-</script>
+<footer><div class="wrap" id="ftBox"></div></footer>
+<dialog id="dlg"><div class="dl" id="dlBody"></div></dialog>
+<dialog id="lb" class="lb"><div class="dl" id="lbBody"></div></dialog>
+<noscript><div class="wrap" style="padding:120px 0"><p>This site needs JavaScript. Find me on <a href="https://www.linkedin.com/in/karim-el-haeis-97829b260/" rel="noopener noreferrer">LinkedIn</a> or <a href="https://github.com/karimelhaeis-stack" rel="noopener noreferrer">GitHub</a>.</p></div></noscript>
+<script defer src="content.js"></script><script defer src="content-v2.js"></script><script defer src="content-v3.js"></script>
+<script defer src="content-v5.js"></script><script defer src="hero.js"></script><script defer src="app.js"></script>
 </body>
 </html>
