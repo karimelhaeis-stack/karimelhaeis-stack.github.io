@@ -161,3 +161,24 @@ if(c!==cur){out();cur=c;c.classList.add("tilt")}
 px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(apply)},{passive:true});
 document.addEventListener("pointerleave",out);
 })();
+
+(function(){
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce)return;
+var bar=document.createElement("div");bar.id="prog";bar.setAttribute("aria-hidden","true");document.body.appendChild(bar);
+var hero=document.getElementById("home"),hin=document.getElementById("hero"),gl=hero&&hero.querySelector(".glow"),tick=0;
+function onScroll(){tick=0;var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+bar.style.setProperty("--p",h>0?Math.min(1,y/h).toFixed(4):0);
+if(hero&&hin){var hh=hero.offsetHeight;if(y<hh){var k=y/hh;hin.style.transform="translateY("+(y*.14).toFixed(1)+"px)";hin.style.opacity=(1-k*.9).toFixed(3);if(gl)gl.style.transform="translateY("+(y*.22).toFixed(1)+"px)"}}}
+window.addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(onScroll)},{passive:true});onScroll();
+if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+var hr=0,hx=0,hy=0;
+if(hero){hero.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var r=hero.getBoundingClientRect();hx=e.clientX-r.left;hy=e.clientY-r.top;
+if(!hr)hr=requestAnimationFrame(function(){hr=0;hero.style.setProperty("--hx",hx+"px");hero.style.setProperty("--hy",hy+"px");hero.style.setProperty("--ho","1")})},{passive:true});
+hero.addEventListener("pointerleave",function(){hero.style.setProperty("--ho","0")})}
+var mb=null;
+document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var b=e.target.closest&&e.target.closest(".btn");
+if(!b){if(mb){mb.style.removeProperty("--mx");mb.style.removeProperty("--my");mb=null}return}
+if(b!==mb){if(mb){mb.style.removeProperty("--mx");mb.style.removeProperty("--my")}mb=b}
+var r=b.getBoundingClientRect();b.style.setProperty("--mx",(((e.clientX-r.left)/r.width-.5)*10).toFixed(1)+"px");b.style.setProperty("--my",(((e.clientY-r.top)/r.height-.5)*8).toFixed(1)+"px")},{passive:true});
+})();

@@ -190,3 +190,28 @@ dialog[open]{animation:fi .3s}
 .wc:not(.tilt){transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
 .btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s,border-color .25s}.btn:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.wc.tilt{transform:none}.btn:hover{transform:none}}
+
+/* Motion v3 */
+@keyframes hUp{from{transform:translateY(36px)}to{transform:none}}
+@keyframes hFade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(227,75,101,.55)}70%,100%{box-shadow:0 0 0 9px rgba(227,75,101,0)}}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes svIn{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+h1{animation:hUp 1s cubic-bezier(.2,.7,.2,1) .05s both}
+h1 em{animation:hUp 1.1s cubic-bezier(.2,.7,.2,1) .25s both}
+.badge{animation:hFade .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-foot .sub{animation:hFade .9s cubic-bezier(.2,.7,.2,1) .55s both}.hero-foot .pos{animation:hFade .9s cubic-bezier(.2,.7,.2,1) .68s both}.hero-foot .cta{animation:hFade .9s cubic-bezier(.2,.7,.2,1) .8s both}
+.badge::before{animation:pls 2.4s ease-out infinite}
+.hero-in{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(440px circle at var(--hx,70%) var(--hy,40%),rgba(227,75,101,.17),transparent 65%);opacity:var(--ho,0);transition:opacity .6s}
+[data-theme=light] .hero::after{background:radial-gradient(440px circle at var(--hx,70%) var(--hy,40%),rgba(142,23,54,.10),transparent 65%)}
+#prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--ruby),var(--acc-t));pointer-events:none}
+.sv.rv:not(.in) .sv-b{opacity:0}
+.sv.rv.in .sv-b{animation:svIn .85s cubic-bezier(.2,.7,.2,1) both}
+.sv.rv.in>li:nth-child(1) .sv-b{animation-delay:.05s}.sv.rv.in>li:nth-child(2) .sv-b{animation-delay:.14s}.sv.rv.in>li:nth-child(3) .sv-b{animation-delay:.23s}.sv.rv.in>li:nth-child(4) .sv-b{animation-delay:.32s}.sv.rv.in>li:nth-child(5) .sv-b{animation-delay:.41s}.sv.rv.in>li:nth-child(6) .sv-b{animation-delay:.5s}.sv.rv.in>li:nth-child(7) .sv-b{animation-delay:.59s}.sv.rv.in>li:nth-child(8) .sv-b{animation-delay:.68s}
+.ph{animation:flt 8s ease-in-out infinite}
+.ph img{transform:scale(1.14);transition:transform 2s cubic-bezier(.2,.7,.2,1)}
+.in .ph img,.ph.in img{transform:scale(1)}
+.wc:hover .m img{transform:scale(1.06)}
+.btn{transform:translate(var(--mx,0px),var(--my,0px))}.btn:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px))}
+@media(prefers-reduced-motion:reduce){h1,h1 em,.badge,.hero-foot .sub,.hero-foot .pos,.hero-foot .cta,.ph,.sv.rv.in .sv-b{animation:none!important}.sv.rv:not(.in) .sv-b{opacity:1}.ph img{transform:none}#prog{display:none}.hero::after{display:none}}

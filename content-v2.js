@@ -9,7 +9,7 @@ de.hstat=[["~2 Jahre","Power BI"],["~1 Jahr","SAP Analytics Cloud"],["2026","SAP
 en.chip2={b:"Microsoft Power BI",t:"About two years"};de.chip2={b:"Microsoft Power BI",t:"Seit etwa zwei Jahren"};
 en.pc={k:"Based in",v:"Düsseldorf, Germany",s:"Working languages: German and English"};
 de.pc={k:"Standort",v:"Düsseldorf, Deutschland",s:"Arbeitssprachen: Deutsch und Englisch"};
-en.focus=["Business Intelligence","Data Analytics","Artificial Intelligence","SQL basics","Python (in development)","Continuous learning","International outlook"];
+en.focus=["Business Intelligence","Data Analytics","Artificial Intelligence","SQL","Python (in development)","Continuous learning","International outlook"];
 de.focus=["Business Intelligence","Data Analytics","Künstliche Intelligenz","SQL-Grundkenntnisse","Python (in Entwicklung)","Kontinuierliche Weiterbildung","Internationale Ausrichtung"];
 en.aboutP.splice(3,0,"I want to work internationally: in Germany, Switzerland, the United States, Canada and the UAE, in German or English, on site where it fits or remote.");
 de.aboutP.splice(3,0,"Ich möchte international arbeiten: in Deutschland, der Schweiz, den USA, Kanada und den Vereinigten Arabischen Emiraten, auf Deutsch oder Englisch, vor Ort, wo es passt, oder remote.");
@@ -65,12 +65,12 @@ de.flow=[{w:"hu",k:"Mensch",t:"Anforderungen",d:"Ich lege fest, was das Dashboar
 /* skills V2 */
 en.skL=[{lv:"Hands-on",h:"Practical skills",d:"Used in my own projects and practice.",k:"k1",c:["Microsoft Power BI","SAP Analytics Cloud","DAX","Power Query","Data modeling","KPI analytics","Business reporting","Data visualization","IBCS","Microsoft Excel"]},
  {lv:"Experimental",h:"AI and automation",d:"Some in practice, some still being explored.",k:"k2",c:["Generative AI","Prompt engineering","AI-assisted development","Human-in-the-loop (concept)","AI automation (exploring)","Agentic AI (learning)","Responsible AI (learning)","Local AI (learning)"]},
- {lv:"Basics",h:"Foundations",d:"Working knowledge, still growing.",c:["SQL (basics)","Python (in development)"]},
+ {lv:"Basics",h:"Foundations",d:"Working knowledge, still growing.",c:["SQL","Python (in development)"]},
  {lv:"Completed",h:"SAP course completions",d:"Completion certificates, 2026.",c:["SAP Business Data Cloud","SAP Joule Studio","SAP Business AI Platform"]},
  {lv:"Ongoing",h:"Currently learning",d:"Ongoing professional development.",c:["SAP Datasphere","SAP Joule","Python","SQL"]}];
 de.skL=[{lv:"Praxis",h:"Praktische Kompetenzen",d:"In eigenen Projekten und in der Praxis eingesetzt.",k:"k1",c:["Microsoft Power BI","SAP Analytics Cloud","DAX","Power Query","Datenmodellierung","KPI-Analytik","Business Reporting","Datenvisualisierung","IBCS","Microsoft Excel"]},
  {lv:"Experimentell",h:"KI und Automatisierung",d:"Teils in der Praxis, teils noch in der Erkundung.",k:"k2",c:["Generative KI","Prompt Engineering","KI-gestützte Entwicklung","Human-in-the-Loop (Konzept)","KI-Automatisierung (Erkundung)","Agentic AI (Lernphase)","Responsible AI (Lernphase)","Lokale KI (Lernphase)"]},
- {lv:"Grundlagen",h:"Grundkenntnisse",d:"Arbeitswissen, wächst weiter.",c:["SQL (Grundkenntnisse)","Python (in Entwicklung)"]},
+ {lv:"Grundlagen",h:"Grundkenntnisse",d:"Arbeitswissen, wächst weiter.",c:["SQL","Python (in Entwicklung)"]},
  {lv:"Abgeschlossen",h:"SAP-Kursabschlüsse",d:"Abschlussnachweise, 2026.",c:["SAP Business Data Cloud","SAP Joule Studio","SAP Business AI Platform"]},
  {lv:"Laufend",h:"Aktuelle Weiterbildung",d:"Kontinuierliche Weiterbildung.",c:["SAP Datasphere","SAP Joule","Python","SQL"]}];
 en.wmH="Working methods";de.wmH="Arbeitsweise";

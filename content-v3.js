@@ -59,7 +59,7 @@ en:{
  exH:"The Technology Behind the Solutions.",
  exG:[
   {lv:"Hands-on",k:"",h:"Analytics",c:["Microsoft Power BI","SAP Analytics Cloud","Business Intelligence","Data Analytics","DAX"]},
-  {lv:"Basics",k:"b",h:"Data & code",c:["SQL (basics)","Python","PostgreSQL"]},
+  {lv:"Basics",k:"b",h:"Data & code",c:["SQL","Python","PostgreSQL"]},
   {lv:"Experimental",k:"x",h:"AI & automation",c:["Artificial Intelligence","n8n","Ollama"]},
   {lv:"Completed courses",k:"c",h:"SAP learning",c:["SAP Business Data Cloud","SAP Business AI Platform","SAP Joule Studio"]}],
  
@@ -132,7 +132,7 @@ de:{
  exH:"Die Technologie hinter den Lösungen.",
  exG:[
   {lv:"Praxis",k:"",h:"Analytics",c:["Microsoft Power BI","SAP Analytics Cloud","Business Intelligence","Data Analytics","DAX"]},
-  {lv:"Grundlagen",k:"b",h:"Daten & Code",c:["SQL (Grundlagen)","Python","PostgreSQL"]},
+  {lv:"Grundlagen",k:"b",h:"Daten & Code",c:["SQL","Python","PostgreSQL"]},
   {lv:"Experimentell",k:"x",h:"KI & Automatisierung",c:["Künstliche Intelligenz","n8n","Ollama"]},
   {lv:"Abgeschlossene Kurse",k:"c",h:"SAP-Weiterbildung",c:["SAP Business Data Cloud","SAP Business AI Platform","SAP Joule Studio"]}],
  
