@@ -125,3 +125,13 @@ S("de",5,{it:["BI-Umsetzungsunterstützung","Reporting-Unterstützung","Dashboar
 
 (function(){var T=window.T;T.en.svVal="What I work on";T.de.svVal="Woran ich arbeite"})();
 (function(){var C=window.C;C.en.v.svI="Tools and topics I work with.";C.de.v.svI="Werkzeuge und Themen, mit denen ich arbeite."})();
+
+(function(){var C=window.C,T=window.T;
+C.en.v.abP[0]="I\u2019m a data analyst. I\u2019ve worked with Microsoft Power BI for about two years and with SAP Analytics Cloud for about one, and I earned the official SAP Certified Data Analyst certification in April 2026.";
+C.en.v.abP[1]="I turn complex data into reliable dashboards and decision support, and I test how AI can strengthen analytics with a person in charge.";
+C.de.v.abP[0]="Ich bin Data Analyst. Seit etwa zwei Jahren arbeite ich mit Microsoft Power BI und seit etwa einem Jahr mit SAP Analytics Cloud. Im April 2026 habe ich die offizielle Zertifizierung zum SAP Certified Data Analyst erworben.";
+C.de.v.abP[1]="Ich verwandle komplexe Daten in verl\u00e4ssliche Dashboards und Entscheidungsgrundlagen und pr\u00fcfe, wie KI Analytics unter menschlicher Verantwortung st\u00e4rken kann.";
+T.en.ft.copy="\u00a9 2026";T.de.ft.copy="\u00a9 2026";
+var d1="SAP Certified Data Analyst. Power BI and SAP Analytics Cloud dashboards, analytics and AI. From Data to Intelligence.",d2="SAP-zertifizierter Data Analyst. Dashboards mit Power BI und SAP Analytics Cloud, Analytics und KI.";
+if(T.en.desc)T.en.desc=d1;if(T.de.desc)T.de.desc=d2;if(C.en.desc)C.en.desc=d1;if(C.de.desc)C.de.desc=d2;
+})();

@@ -60,7 +60,7 @@ function setWif(k){wifI=k;var p=P("sa"),im=$("#im-sa");if(im){im.src="img/"+p.sh
 function about(){
   var t=T[lang],v=C[lang].v,c=C[lang],ce=c.ce;
   $("#abBox").innerHTML='<div class="ab"><div class="ph rv"><img src="img/photo.jpg" alt="'+esc(v.abAlt)+'" width="720" height="960" loading="lazy"></div><div class="rv"><h2>'+esc(v.abH)+'</h2>'+
-   '<p class="who"><b>Karim El Haeis</b><span>'+esc(v.abRole)+' · Düsseldorf, Germany</span></p><p class="t">'+esc(v.abP[0])+'</p><p class="t">'+esc(v.abP[1])+'</p>'+
+   '<p class="who"><b>Karim El Haeis</b><span>'+esc(v.abRole)+'</span></p><p class="t">'+esc(v.abP[0])+'</p><p class="t">'+esc(v.abP[1])+'</p>'+
    '<div class="facts">'+v.abFacts.slice(0,3).map(function(f){return '<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join("")+'</div>'+
    '<h3 class="dh" style="margin-top:0">'+esc(t.abTech)+'</h3><div class="chips">'+t.techL.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("")+'</div>'+
    '<div class="cert"><button type="button" data-cert="main" aria-label="'+esc(t.certZoom+": "+c.certMain.n)+'"><img src="img/'+c.certMain.img+'" alt="" width="76" height="76" loading="lazy"></button><div><span class="o">'+esc(t.certOff)+'</span><b>'+esc(c.certMain.n)+'</b><small>'+esc(ce.date)+'</small></div><button type="button" class="lnk" id="credB" aria-haspopup="dialog">'+esc(t.certMore)+'</button></div></div></div>';
@@ -68,8 +68,7 @@ function about(){
 /* contact */
 function contact(){
   var t=T[lang],v=C[lang].v;
-  $("#ctBox").innerHTML='<div class="ct"><div class="rv"><h2>'+esc(t.ctH)+'</h2><p class="av">'+esc(v.avail)+'</p></div><div class="rv"><h3>'+esc(t.ctOpen)+'</h3><div class="chips">'+v.forms.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join("")+'</div>'+
-   '<p class="loc">'+esc(v.glLoc)+'</p><p class="mk">'+esc(t.ctMk)+'</p><div class="cta"><a class="btn p" href="'+esc(L.li)+'"'+EX+'>'+esc(t.ctB[0])+' '+AR+'</a><a class="btn" href="'+esc(L.gh)+'"'+EX+'>'+esc(t.ctB[1])+'</a>'+(L.mail?'<a class="btn" href="mailto:'+esc(L.mail)+'">'+(lang==="de"?"E-Mail":"Email")+'</a>':'')+'</div></div></div>';
+  $("#ctBox").innerHTML='<div class="ct"><div class="rv"><h2>'+esc(t.ctH)+'</h2></div><div class="rv"><div class="cta"><a class="btn p" href="'+esc(L.li)+'"'+EX+'>'+esc(t.ctB[0])+' '+AR+'</a><a class="btn" href="'+esc(L.gh)+'"'+EX+'>'+esc(t.ctB[1])+'</a>'+(L.mail?'<a class="btn" href="mailto:'+esc(L.mail)+'">'+(lang==="de"?"E-Mail":"Email")+'</a>':'')+'</div></div></div>';
 }
 function footer(){var f=T[lang].ft;$("#ftBox").innerHTML='<div class="ft"><div><span>'+esc(f.copy)+'</span><span>'+esc(f.note)+'</span></div><div><button type="button" id="privB">'+esc(f.priv)+'</button></div></div>'}
 /* dialogs */
