@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Halden Plant Performance – Demo | Karim El Haeis</title>
+<meta name="description" content="Interactive automotive plant performance dashboard demo: OEE, downtime, SPC, scrap and supplier delivery (sample data).">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>@font-face{font-family:'IBM Plex Sans';font-weight:400;font-style:normal;font-display:swap;src:url(vendor/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:500;font-style:normal;font-display:swap;src:url(vendor/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:600;font-style:normal;font-display:swap;src:url(vendor/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:700;font-style:normal;font-display:swap;src:url(vendor/ibm-plex-sans-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;src:url(vendor/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;src:url(vendor/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}</style>
+<style>
+:root{color-scheme:light;--bg:#eef1f5;--panel:#fff;--ink:#101c28;--mut:#5a6b7b;--line:#dfe5ec;--grid:#e8edf2;--blue:#2563eb;--teal:#0d9488;--amber:#d97706;--violet:#8b5cf6;--pink:#db2777;--bad:#b42318;--good:#0b7a6e;--warn:#b45309;--slate:#64748b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1480px;margin:0 auto}
+.backlink{display:inline-block;margin-bottom:10px;font-size:13.5px;color:var(--mut);text-decoration:none}
+.backlink:hover{color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.by{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 16px 5px 5px;text-decoration:none;color:inherit}
+.by img{width:38px;height:38px;border-radius:50%;display:block;object-fit:cover;object-position:50% 20%}
+.by b{display:block;font-size:13px;line-height:1.2}.by span{display:block;font:500 12px/1.2 'IBM Plex Mono',monospace;color:var(--blue)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.grp>label{font:500 11px/1 'IBM Plex Mono',monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+button,select{font:500 13px 'IBM Plex Sans',sans-serif;color:var(--ink)}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+select{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.st{padding:12px 14px;border-right:1px solid var(--line);min-width:0}.st:last-child{border-right:0}
+.st small{display:block;font:500 11px/1.2 'IBM Plex Mono',monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.st b{display:block;font-size:24px;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.st em{font-style:normal;font-size:12px}.up{color:var(--good)}.dn{color:var(--bad)}.fl{color:var(--mut)}
+.read{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:14px}
+.read b{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.card h2{margin:0;font-size:14px;font-weight:600}.card p{margin:2px 0 10px;color:var(--mut);font-size:12px}
+.c5{grid-column:span 5}.c7{grid-column:span 7}.c6{grid-column:span 6}.c3{grid-column:span 3}.c4{grid-column:span 4}.c12{grid-column:span 12}
+.chart{width:100%;position:relative}
+svg{display:block;max-width:100%;overflow:visible}
+svg text{font-family:'IBM Plex Sans',sans-serif;fill:var(--mut);font-size:11px}
+svg .mono{font-family:'IBM Plex Mono',monospace}
+svg .ink{fill:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--mut)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hit{cursor:pointer}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.4;max-width:240px;opacity:0;transition:opacity .08s;box-shadow:0 8px 24px rgba(16,28,40,.25)}
+#tip b{font-weight:600}#tip span{color:#b9c4d0}
+.foot{margin-top:14px;color:var(--mut);font-size:12px}
+@media(max-width:1100px){.c5,.c7,.c3,.c4{grid-column:span 12}.c6{grid-column:span 12}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3){border-right:0}.st:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+@media(min-width:700px) and (max-width:1100px){.c3,.c4{grid-column:span 6}}
+@media(max-width:520px){h1{font-size:20px}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.st{border-right:0!important;border-bottom:1px solid var(--line)}.st:nth-child(odd){border-right:1px solid var(--line)!important}.st b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<a class="backlink" href="../../">← Back to portfolio</a>
+<header><div><h1>Halden Works · Plant Performance</h1><div class="sub">Automotive assembly plant, 5 lines, 3 shifts · Jan–Dec 2026 · <b>Sample data</b>, generated for demonstration</div></div>
+<a class="by" href="https://www.linkedin.com/in/karim-el-haeis-97829b260/" target="_blank" rel="noopener"><img alt="Karim El Haeis" src="../../img/photo.jpg"><div><b>Karim El Haeis</b><span>in/karim-el-haeis</span></div></a></header>
+<div class="ctl"><div class="grp"><label for="mSel">Month</label><select id="mSel"></select></div>
+<div class="grp"><label>Line</label><div class="seg" id="lSeg"></div></div>
+<div class="grp"><label>Shift</label><div class="seg" id="sSeg"></div></div></div>
+<div class="strip" id="strip"></div>
+<div class="read" id="read"></div>
+<div class="grid">
+<section class="card c5"><h2>OEE by line vs target</h2><p>Bar = OEE, tick = line target. Click a line to filter the page.</p><div class="chart" id="bullet"></div></section>
+<section class="card c7"><h2>Where the time goes: OEE loss waterfall</h2><p>From planned production time to good output.</p><div class="chart" id="wf"></div></section>
+<section class="card c6"><h2>Downtime Pareto</h2><p>Hours lost by cause, with cumulative share.</p><div class="chart" id="par"></div></section>
+<section class="card c6"><h2>Paint film thickness, control chart</h2><p>Daily mean (µm), limits at ±3σ from baseline. Flags use two Western Electric rules.</p><div class="chart" id="spc"></div><div class="leg" id="spcLeg"></div></section>
+<section class="card c3"><h2>OEE change vs previous month</h2><p>Slope per line, in OEE %.</p><div class="chart" id="slope"></div></section>
+<section class="card c5"><h2>Stations: cycle time vs scrap</h2><p>Right of the dashed line = slower than takt. Bubble size = units.</p><div class="chart" id="bub"></div><div class="leg" id="bubLeg"></div></section>
+<section class="card c4"><h2>Scrap cost by defect</h2><p>Area = € scrap cost in the selection.</p><div class="chart" id="tree"></div></section>
+<section class="card c5"><h2>Inbound delivery: OTIF by supplier</h2><p>On time in full, % of lines delivered. Target 95%.</p><div class="chart" id="sup"></div></section>
+<section class="card c7"><h2>OEE through the year, per line</h2><p>Each column is a month. Amber = below the line target, outlined = selected month.</p><div class="chart" id="mult"></div></section>
+</div>
+<p class="foot">All figures are synthetic and deterministic. Definitions: OEE = availability × performance × quality. FPY = first-pass yield. Supplier names are fictional.</p>
+</div><div id="tip" role="tooltip"></div>
+<script>
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const LINES=[{id:'ST',n:'Stamping',c:'#2563eb',tgt:.86},{id:'BW',n:'Body-in-White',c:'#0d9488',tgt:.84},{id:'PA',n:'Paint',c:'#d97706',tgt:.82},{id:'PT',n:'Powertrain',c:'#8b5cf6',tgt:.85},{id:'FA',n:'Final Assembly',c:'#db2777',tgt:.88}];
+const SH=['A','B','C'],SHOFF=[.004,-.006,-.022];
+const CAUSES=['Changeover','Breakdown','Material wait','Tooling','Quality hold','Micro-stops','Planned maint.'];
+const CW=[[.30,.22,.06,.18,.04,.12,.08],[.10,.30,.10,.14,.12,.14,.10],[.12,.20,.08,.06,.26,.16,.12],[.08,.34,.12,.12,.08,.14,.12],[.06,.18,.30,.04,.12,.20,.10]];
+const DEF=['Weld porosity','Paint defect','Dimensional','Surface scratch','Missing part','Torque out of spec','Leak'];
+const DW=[[.04,0,.34,.40,.06,.10,.06],[.52,.02,.30,.06,.02,.06,.02],[.02,.66,.04,.20,.02,.02,.04],[.02,0,.18,.04,.10,.36,.30],[.01,.04,.08,.18,.30,.26,.13]];
+const SCOST=[95,310,420,780,1250];
+const STN=[['ST','Press 1'],['ST','Press 2'],['BW','Framing'],['BW','Weld cell'],['PA','Primer'],['PA','Clearcoat'],['PT','Engine line'],['PT','Gearbox'],['PT','End-of-line test'],['FA','Trim 1'],['FA','Trim 2'],['FA','Final test']];
+const SUPS=[['Norden Steel',.97,6],['Kessler Castings',.94,9],['Brandt Electronics',.91,14],['Vollmar Seats',.96,5],['Arlo Glass',.95,11],['Teck Fasteners',.98,4],['Orion Tyres',.93,8]];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const A0=[.935,.915,.895,.925,.945],P0=[.93,.91,.94,.90,.92],Q0=[.988,.978,.962,.982,.972],IDEAL=[9200,6100,5600,4800,5000],PLAN=9450;
+const D=[];/*D[l][m][s]*/
+for(let l=0;l<5;l++){D[l]=[];for(let m=0;m<12;m++){D[l][m]=[];for(let s=0;s<3;s++){const r=rng(l*1000+m*37+s*7+11);const n=()=>(r()-.5)*.03;
+ let a=A0[l]+.0022*m+SHOFF[s]+n(),p=P0[l]+.0015*m+n()*.8,q=Q0[l]+n()*.4;
+ if(l===4&&(m===2||m===3))a-=.065-(m-2)*.03;if(m===7){a-=.035;p-=.012}if(l===2&&m===8)q-=.028;if(l===3&&m===5)a-=.04;if(l===0&&m===10)a-=.03;
+ a=Math.min(.97,a);p=Math.min(.98,p);q=Math.min(.998,q);
+ const total=IDEAL[l]*a*p,good=total*q;D[l][m][s]={a,p,q,total,good,scrap:total-good,downMin:PLAN*(1-a)}}}}
+function sel(m,L,S){const rows=[];LINES.forEach((ln,l)=>{if(L!=='all'&&L!==ln.id)return;SH.forEach((sh,s)=>{if(S!=='all'&&S!==sh)return;rows.push({l,s,...D[l][m][s]})})});return rows}
+function agg(m,L,S){const R=sel(m,L,S),n=R.length||1,sum=k=>R.reduce((x,y)=>x+y[k],0);const a=sum('a')/n,p=sum('p')/n,q=sum('q')/n;return{a,p,q,oee:a*p*q,total:sum('total'),good:sum('good'),scrap:sum('scrap'),down:sum('downMin'),R}}
+function lineOEE(l,m,S){return agg(m,LINES[l].id,S).oee}
+function causeHours(m,L,S){const R=sel(m,L,S),out=CAUSES.map(()=>0);R.forEach(r=>{const r2=rng(r.l*91+m*13+r.s*5+3);const w=CW[r.l].map(x=>x*(.85+r2()*.3));const t=w.reduce((a,b)=>a+b,0);w.forEach((x,i)=>out[i]+=r.downMin*x/t/60)});return out}
+function defectCost(m,L,S){const R=sel(m,L,S),out=DEF.map(()=>0);R.forEach(r=>{const r2=rng(r.l*53+m*17+r.s*3+9);const w=DW[r.l].map(x=>x*(.8+r2()*.4));const t=w.reduce((a,b)=>a+b,0);w.forEach((x,i)=>out[i]+=r.scrap*x/t*SCOST[r.l])});return out}
+function stations(m,L,S){const lines=new Map();return STN.map(([ln,nm],i)=>{const l=LINES.findIndex(x=>x.id===ln);if(L!=='all'&&L!==ln)return null;const r=rng(i*211+m*29+5),a=agg(m,ln,S),k=STN.filter(x=>x[0]===ln).length;
+ const ct=.80+r()*.12+(1-a.oee)*.5+(i===6&&m===5?.07:0)+(i===9&&(m===2||m===3)?.09:0);const scr=Math.max(.2,(1-a.q)*100*(.7+r()*.7)+(ct>1?(ct-1)*22:0));return{id:i,nm,l,ct:ct*100,scr,u:a.good/k}}).filter(Boolean)}
+function spc(m){const r=rng(m*97+4),days=[31,28,31,30,31,30,31,31,30,31,30,31][m],out=[];for(let d=0;d<days;d++){let v=60+(r()+r()+r()-1.5)*1.6*1.15;if(m===8&&d>=11)v-=1.15;if(m===4&&d===17)v+=5.6;if(m===1&&d===22)v-=5.4;if(m===10&&d>=3&&d<=11)v+=.9;out.push(v)}return out}
+function supp(m){return SUPS.map(([n,b,lt],i)=>{const r=rng(i*71+m*19+2);let v=b+(r()-.5)*.05-(i===2&&(m===2||m===3)?.07:0)-(i===1&&m===8?.05:0)+.002*m;return{n,v:Math.min(.999,v),lt:lt+Math.round((r()-.5)*3)}})}
+const S={m:11,L:'all',S:'all'};
+const $=id=>document.getElementById(id),pc=(v,d=1)=>(v*100).toFixed(d)+'%',f0=v=>Math.round(v).toLocaleString('en-US'),f1=v=>v.toFixed(1);
+const eur=v=>'€'+(v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(1)+'k':Math.round(v));
+const delta=(c,p,fmt,inv)=>{const d=c-p;if(Math.abs(d)<1e-9)return'<em class="fl">no change vs '+MN[Math.max(S.m-1,0)]+'</em>';const good=inv?d<0:d>0;return'<em class="'+(good?'up':'dn')+'">'+(d>0?'▲ ':'▼ ')+fmt(Math.abs(d))+' vs '+MN[Math.max(S.m-1,0)]+'</em>'};
+function svg(w,h,body){return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">${body}</svg>`}
+function nice(lo,hi,n){const st=(hi-lo)/n,mag=Math.pow(10,Math.floor(Math.log10(st))),f=st/mag,s=(f<1.5?1:f<3?2:f<7?5:10)*mag,a=Math.floor(lo/s)*s,t=[];for(let v=a;;v+=s){t.push(+v.toFixed(8));if(v>=hi-1e-9)break}return t}
+function renderTop(){const m=S.m,pm=Math.max(m-1,0),c=agg(m,S.L,S.S),p=agg(pm,S.L,S.S),sp=supp(m).reduce((a,b)=>a+b.v,0)/7,spp=supp(pm).reduce((a,b)=>a+b.v,0)/7;
+ const tg=S.L==='all'?.85:LINES.find(x=>x.id===S.L).tgt;
+ $('strip').innerHTML=[['OEE',pc(c.oee),delta(c.oee*100,p.oee*100,v=>v.toFixed(1)+' pts')],['Good units',f0(c.good),delta(c.good,p.good,f0)],['Scrap rate',pc(c.scrap/c.total,2),delta(c.scrap/c.total*100,p.scrap/p.total*100,v=>v.toFixed(2)+' pts',true)],['First-pass yield',pc(c.q),delta(c.q*100,p.q*100,v=>v.toFixed(2)+' pts')],['Downtime',f0(c.down/60)+' h',delta(c.down/60,p.down/60,f0,true)],['Inbound OTIF',pc(sp),delta(sp*100,spp*100,v=>v.toFixed(1)+' pts')]].map(([a,b,d])=>`<div class="st"><small>${a}</small><b>${b}</b>${d}</div>`).join('');
+ const loss=[['Availability',1-c.a],['Performance',c.a*(1-c.p)],['Quality',c.a*c.p*(1-c.q)]].sort((x,y)=>y[1]-x[1]),ch=causeHours(m,S.L,S.S),ci=ch.indexOf(Math.max(...ch)),tot=ch.reduce((a,b)=>a+b,0);
+ const gap=(c.oee-tg)*100;$('read').innerHTML=`<b>${MF[m]}:</b> OEE ${pc(c.oee)}, ${Math.abs(gap).toFixed(1)} pts ${gap>=0?'above':'below'} the ${(tg*100).toFixed(0)}% target. Largest loss is <b>${loss[0][0].toLowerCase()}</b> (${(loss[0][1]*100).toFixed(1)} pts of planned time); top downtime cause is <b>${CAUSES[ci].toLowerCase()}</b> with ${f0(ch[ci])} h, ${(ch[ci]/tot*100).toFixed(0)}% of all downtime.`}
+function renderBullet(){const el=$('bullet'),W=el.clientWidth,rh=44,H=LINES.length*rh+26,lw=W<420?96:118,rw=48,x0=lw,x1=W-rw,sx=v=>x0+(v-.5)/.5*(x1-x0);let b='';
+ [.5,.6,.7,.8,.9,1].forEach(v=>b+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="0" y2="${H-22}" stroke="#e8edf2"/><text x="${sx(v)}" y="${H-6}" text-anchor="middle" class="mono">${(v*100)|0}</text>`);
+ LINES.forEach((ln,i)=>{const y=i*rh+6,v=lineOEE(i,S.m,S.S),act=S.L==='all'||S.L===ln.id;
+  b+=`<g class="hit" data-line="${ln.id}" data-t="<b>${ln.n}</b><br>OEE ${pc(v)} · target ${pc(ln.tgt,0)}<br><span>${((v-ln.tgt)*100).toFixed(1)} pts vs target</span>" opacity="${act?1:.35}">
+  <rect x="0" y="${y-4}" width="${W}" height="${rh-4}" fill="${S.L===ln.id?'#eef4ff':'transparent'}" rx="6"/>
+  <text x="4" y="${y+19}" class="ink" style="font-weight:600;font-size:12px">${ln.n}</text>
+  <rect x="${sx(.5)}" y="${y+8}" width="${sx(.7)-sx(.5)}" height="20" fill="#e9edf2"/><rect x="${sx(.7)}" y="${y+8}" width="${sx(ln.tgt)-sx(.7)}" height="20" fill="#f1f4f8"/><rect x="${sx(ln.tgt)}" y="${y+8}" width="${sx(1)-sx(ln.tgt)}" height="20" fill="#f7f9fb"/>
+  <rect x="${sx(.5)}" y="${y+13}" width="${Math.max(0,sx(v)-sx(.5))}" height="10" rx="2" fill="${ln.c}"/>
+  <rect x="${sx(ln.tgt)-1.5}" y="${y+6}" width="3" height="24" fill="#101c28"/>
+  <text x="${W-2}" y="${y+23}" text-anchor="end" class="ink mono" style="font-weight:500;font-size:12px">${(v*100).toFixed(1)}</text></g>`});
+ el.innerHTML=svg(W,H,b)}
+const ab=(w)=>innerWidth<520?({Availability:'Avail.',Performance:'Perf.'}[w]||w):w;
+function renderWF(){const el=$('wf'),W=el.clientWidth,H=270,c=agg(S.m,S.L,S.S),m={l:36,r:8,t:22,b:46},iw=W-m.l-m.r,ih=H-m.t-m.b,sy=v=>m.t+ih-(v-.4)/.6*ih;
+ const la=1-c.a,lp=c.a*(1-c.p),lq=c.a*c.p*(1-c.q),st=[{n:'Planned time',v0:.4,v1:1,k:'tot',val:1,col:'#94a3b8'},{n:'Availability loss',v0:c.a,v1:1,k:'loss',val:la,col:'#d97706'},{n:'Performance loss',v0:c.a*c.p,v1:c.a,k:'loss',val:lp,col:'#8b5cf6'},{n:'Quality loss',v0:c.oee,v1:c.a*c.p,k:'loss',val:lq,col:'#db2777'},{n:'OEE',v0:.4,v1:c.oee,k:'oee',val:c.oee,col:'#2563eb'}];
+ const bw=Math.min(76,iw/5*.62),stp=iw/5;let b='';
+ [.4,.5,.6,.7,.8,.9,1].forEach(v=>b+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="#e8edf2"/><text x="${m.l-6}" y="${sy(v)+4}" text-anchor="end" class="mono">${(v*100)|0}</text>`);
+ st.forEach((s,i)=>{const x=m.l+i*stp+(stp-bw)/2,y0=sy(s.v1),y1=sy(s.v0);
+  b+=`<g data-t="<b>${s.n}</b><br>${s.k==='loss'?'−':''}${(s.val*100).toFixed(1)} pts of planned time">`+
+  `<rect x="${x}" y="${y0}" width="${bw}" height="${Math.max(2,y1-y0)}" rx="3" fill="${s.col}"/>`+
+  `<text x="${x+bw/2}" y="${y0-6}" text-anchor="middle" class="ink mono" style="font-weight:500">${s.k==='loss'?'−':''}${(s.val*100).toFixed(1)}</text></g>`+
+  `<text x="${x+bw/2}" y="${H-24}" text-anchor="middle">${ab(s.n.split(' ')[0])}</text><text x="${x+bw/2}" y="${H-11}" text-anchor="middle">${s.n.split(' ').slice(1).join(' ')}</text>`;
+  if(i<4){const nv=st[i+1].v1;b+=`<line x1="${x+bw}" x2="${x+stp}" y1="${sy(i===0?1:s.v0)}" y2="${sy(i===0?1:s.v0)}" stroke="#94a3b8" stroke-dasharray="3 3"/>`}});
+ el.innerHTML=svg(W,H,b)}
+function renderPar(){const el=$('par'),W=el.clientWidth,H=270,nar=W<560,m={l:40,r:38,t:14,b:nar?74:44},iw=W-m.l-m.r,ih=H-m.t-m.b,ch=causeHours(S.m,S.L,S.S).map((v,i)=>({n:CAUSES[i],v})).sort((a,b)=>b.v-a.v),tot=ch.reduce((a,b)=>a+b.v,0),mx=nice(0,Math.max(...ch.map(x=>x.v)),4),ymax=mx[mx.length-1],sy=v=>m.t+ih-v/ymax*ih,sp=v=>m.t+ih-v*ih,stp=iw/ch.length,bw=Math.min(54,stp*.62);let b='',cum=0,pts=[];
+ mx.forEach(v=>b+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="#e8edf2"/><text x="${m.l-6}" y="${sy(v)+4}" text-anchor="end" class="mono">${v}</text>`);
+ [0,.5,.8,1].forEach(v=>b+=`<text x="${W-m.r+6}" y="${sp(v)+4}" class="mono">${v*100}%</text>`);
+ b+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sp(.8)}" y2="${sp(.8)}" stroke="#b45309" stroke-dasharray="4 4"/>`;
+ ch.forEach((c,i)=>{cum+=c.v;const x=m.l+i*stp+(stp-bw)/2,cx=x+bw/2;pts.push([cx,sp(cum/tot),cum/tot]);const vital=cum/tot<=.8||(cum-c.v)/tot<.8;
+  b+=`<g data-t="<b>${c.n}</b><br>${f0(c.v)} h · ${(c.v/tot*100).toFixed(1)}% of downtime<br><span>cumulative ${(cum/tot*100).toFixed(0)}%</span>"><rect x="${x}" y="${sy(c.v)}" width="${bw}" height="${m.t+ih-sy(c.v)}" rx="3" fill="${vital?'#2563eb':'#b8c4d6'}"/><text x="${cx}" y="${sy(c.v)-5}" text-anchor="middle" class="ink mono">${f0(c.v)}</text></g>${nar?`<text transform="translate(${cx+4},${m.t+ih+12}) rotate(-40)" text-anchor="end">${c.n}</text>`:`<text x="${cx}" y="${H-24}" text-anchor="middle">${c.n.split(' ')[0]}</text><text x="${cx}" y="${H-11}" text-anchor="middle">${c.n.split(' ').slice(1).join(' ')}</text>`}`});
+ b+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#101c28" stroke-width="2"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff" stroke="#101c28" stroke-width="2"/>`).join('');
+ b+=`<text x="${m.l}" y="9" class="mono">hours</text>`;el.innerHTML=svg(W,H,b)}
+function renderSPC(){const el=$('spc'),W=el.clientWidth,H=270,m={l:38,r:44,t:12,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b,v=spc(S.m),mu=60,sg=1.6,U=mu+3*sg,Lo=mu-3*sg,lo=52,hi=68,sy=y=>m.t+ih-(y-lo)/(hi-lo)*ih,sx=i=>m.l+i/(v.length-1)*iw;let b='';
+ [52,56,60,64,68].forEach(t=>b+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(t)}" y2="${sy(t)}" stroke="#eef2f6"/><text x="${m.l-6}" y="${sy(t)+4}" text-anchor="end" class="mono">${t}</text>`);
+ b+=`<rect x="${m.l}" y="${sy(U)}" width="${iw}" height="${sy(Lo)-sy(U)}" fill="#f4f8ff"/>`;
+ [[U,'UCL'],[mu,'CL'],[Lo,'LCL']].forEach(([y,n])=>b+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(y)}" y2="${sy(y)}" stroke="${n==='CL'?'#64748b':'#b42318'}" stroke-dasharray="${n==='CL'?'0':'5 4'}"/><text x="${W-m.r+5}" y="${sy(y)+4}" class="mono">${n} ${y.toFixed(1)}</text>`);
+ const out=new Set(),run=new Set();v.forEach((y,i)=>{if(y>U||y<Lo)out.add(i)});let cnt=1;for(let i=1;i<v.length;i++){cnt=(v[i]>mu)===(v[i-1]>mu)?cnt+1:1;if(cnt>=7)for(let k=0;k<7;k++)run.add(i-k)}
+ b+=`<polyline points="${v.map((y,i)=>sx(i)+','+sy(Math.max(lo,Math.min(hi,y)))).join(' ')}" fill="none" stroke="#2563eb" stroke-width="1.6"/>`;
+ v.forEach((y,i)=>{const o=out.has(i),r=run.has(i),col=o?'#b42318':r?'#d97706':'#2563eb';b+=`<g data-t="<b>Day ${i+1}, ${MN[S.m]}</b><br>${y.toFixed(2)} µm${o?'<br><span>beyond control limit</span>':r?'<br><span>part of a run of 7+ on one side</span>':''}"><circle cx="${sx(i)}" cy="${sy(Math.max(lo,Math.min(hi,y)))}" r="${o?5:3.2}" fill="${col}" stroke="#fff" stroke-width="1.4"/></g>`});
+ [1,5,10,15,20,25,v.length].forEach(d=>b+=`<text x="${sx(d-1)}" y="${H-6}" text-anchor="middle" class="mono">${d}</text>`);
+ el.innerHTML=svg(W,H,b);$('spcLeg').innerHTML=`<span><i style="background:#2563eb"></i>in control</span><span><i style="background:#b42318"></i>${out.size} beyond limits</span><span><i style="background:#d97706"></i>${run.size} in runs of 7+</span>`}
+function renderSlope(){const el=$('slope'),W=el.clientWidth,H=270,pm=Math.max(S.m-1,0),m={l:6,r:6,t:26,b:8},xl=W*.2,xr=W*.52;let lo=0,hi=1;const sy=v=>m.t+(H-m.t-m.b)*(1-(v-lo)/(hi-lo));let b=`<text x="${xl}" y="12" text-anchor="middle" class="mono">${MN[pm]}</text><text x="${xr}" y="12" text-anchor="middle" class="mono">${MN[S.m]}</text>`;
+ let R=LINES.map((ln,i)=>({ln,a:lineOEE(i,pm,S.S),c:lineOEE(i,S.m,S.S)})).sort((x,y)=>y.c-x.c);const all=R.flatMap(o=>[o.a,o.c]);lo=Math.min(...all)-.012;hi=Math.max(...all)+.012;
+ const place=(arr,k)=>{let last=-99;return arr.map(o=>{let y=sy(o[k]);if(y-last<14)y=last+14;last=y;return y})};
+ const yl=place([...R].sort((x,y)=>y.a-x.a),'a'),ordA=[...R].sort((x,y)=>y.a-x.a),yr=place(R,'c');
+ R.forEach((o,i)=>{const act=S.L==='all'||S.L===o.ln.id,col=o.c>=o.a?'#0b7a6e':'#b42318',al=ordA.indexOf(o);
+  b+=`<g class="hit" data-line="${o.ln.id}" opacity="${act?1:.35}" data-t="<b>${o.ln.n}</b><br>${pc(o.a)} → ${pc(o.c)}<br><span>${((o.c-o.a)*100).toFixed(1)} pts</span>"><line x1="${xl}" y1="${sy(o.a)}" x2="${xr}" y2="${sy(o.c)}" stroke="${col}" stroke-width="2.2"/><circle cx="${xl}" cy="${sy(o.a)}" r="4" fill="${o.ln.c}" stroke="#fff" stroke-width="1.5"/><circle cx="${xr}" cy="${sy(o.c)}" r="4" fill="${o.ln.c}" stroke="#fff" stroke-width="1.5"/>
+  <text x="${xl-9}" y="${yl[al]+4}" text-anchor="end" class="mono ink">${(o.a*100).toFixed(1)}</text><text x="${xr+9}" y="${yr[i]+4}" class="mono ink">${(o.c*100).toFixed(1)} <tspan style="fill:#5a6b7b;font-family:'IBM Plex Sans',sans-serif">${o.ln.n}</tspan></text></g>`});
+ el.innerHTML=svg(W,H,b)}
+function renderBub(){const el=$('bub'),W=el.clientWidth,H=280,m={l:40,r:10,t:10,b:36},iw=W-m.l-m.r,ih=H-m.t-m.b,st=stations(S.m,S.L,S.S),xl=70,xh=120,yh=Math.max(6,Math.ceil(Math.max(...st.map(s=>s.scr))+1)),sx=v=>m.l+(v-xl)/(xh-xl)*iw,sy=v=>m.t+ih-v/yh*ih;let b='';
+ nice(0,yh,4).forEach(t=>b+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(t)}" y2="${sy(t)}" stroke="#e8edf2"/><text x="${m.l-6}" y="${sy(t)+4}" text-anchor="end" class="mono">${t}%</text>`);
+ [70,80,90,100,110,120].forEach(t=>b+=`<text x="${sx(t)}" y="${H-18}" text-anchor="middle" class="mono">${t}</text>`);
+ b+=`<text x="${m.l+iw/2}" y="${H-3}" text-anchor="middle">cycle time as % of takt</text><line x1="${sx(100)}" x2="${sx(100)}" y1="${m.t}" y2="${m.t+ih}" stroke="#101c28" stroke-dasharray="5 4"/>`;
+ const mu=Math.max(...st.map(s=>s.u));st.sort((a,b)=>b.u-a.u).forEach(s=>{const r=7+Math.sqrt(s.u/mu)*13,over=s.ct>100&&s.scr>3;b+=`<g class="hit" data-line="${LINES[s.l].id}" data-t="<b>${s.nm}</b> <span>${LINES[s.l].n}</span><br>cycle ${s.ct.toFixed(0)}% of takt<br>scrap ${s.scr.toFixed(1)}%<br>${f0(s.u)} units"><circle cx="${sx(Math.min(xh-2,s.ct))}" cy="${sy(s.scr)}" r="${r}" fill="${LINES[s.l].c}" fill-opacity=".72" stroke="${over?'#101c28':'#fff'}" stroke-width="${over?2:1.5}"/></g>`});
+ st.filter(s=>s.ct>100&&s.scr>3).forEach(s=>b+=`<text x="${sx(Math.min(xh-2,s.ct))}" y="${sy(s.scr)-r0(s,mu)-5}" text-anchor="middle" class="ink" style="font-weight:600">${s.nm}</text>`);
+ function r0(s,mu){return 7+Math.sqrt(s.u/mu)*13}
+ el.innerHTML=svg(W,H,b);$('bubLeg').innerHTML=LINES.filter(l=>S.L==='all'||S.L===l.id).map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join('')+'<span>outlined = slow and scrapping</span>'}
+function squarify(items,x,y,w,h){const tot=items.reduce((a,b)=>a+b.v,0),sc=w*h/tot,rects=[];let rest=items.map(i=>({...i,a:i.v*sc}));const worst=(row,side)=>{const s=row.reduce((a,b)=>a+b.a,0),mx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));return Math.max(side*side*mx/(s*s),s*s/(side*side*mn))};
+ while(rest.length){const side=Math.min(w,h);let row=[rest[0]],i=1;while(i<rest.length&&worst([...row,rest[i]],side)<=worst(row,side)){row.push(rest[i]);i++}
+  const s=row.reduce((a,b)=>a+b.a,0);if(w>=h){const cw=s/h;let cy=y;row.forEach(r=>{const rh=r.a/cw;rects.push({...r,x,y:cy,w:cw,h:rh});cy+=rh});x+=cw;w-=cw}else{const chh=s/w;let cx=x;row.forEach(r=>{const rw=r.a/chh;rects.push({...r,x:cx,y,w:rw,h:chh});cx+=rw});y+=chh;h-=chh}rest=rest.slice(row.length)}return rects}
+function renderTree(){const el=$('tree'),W=el.clientWidth,H=280,c=defectCost(S.m,S.L,S.S),tot=c.reduce((a,b)=>a+b,0),items=c.map((v,i)=>({n:DEF[i],v})).filter(d=>d.v>0).sort((a,b)=>b.v-a.v),R=items.length?squarify(items,0,0,W,H-22):[],shade=['#1d4ed8','#2563eb','#3b82f6','#60a5fa','#93c5fd','#bfdbfe','#dbeafe'];let b='';
+ R.forEach((r,i)=>{const dark=i<4;b+=`<g data-t="<b>${r.n}</b><br>${eur(r.v)} · ${(r.v/tot*100).toFixed(1)}% of scrap cost"><rect x="${r.x+1}" y="${r.y+1}" width="${Math.max(0,r.w-2)}" height="${Math.max(0,r.h-2)}" rx="4" fill="${shade[i]}"/>${r.w>64&&r.h>34?`<text x="${r.x+9}" y="${r.y+20}" style="fill:${dark?'#fff':'#0f2a55'};font-weight:600;font-size:12px">${r.n}</text><text x="${r.x+9}" y="${r.y+36}" class="mono" style="fill:${dark?'#dbe7ff':'#1e3a8a'}">${eur(r.v)}</text>`:''}</g>`});
+ b+=`<text x="0" y="${H-5}" class="mono">total ${eur(tot)}</text>`;el.innerHTML=svg(W,H,b)}
+function renderSup(){const el=$('sup'),W=el.clientWidth,rh=34,H=7*rh+30,lw=W<420?104:128,x0=lw,x1=W-60,sx=v=>x0+(v-.85)/.15*(x1-x0),d=supp(S.m).sort((a,b)=>a.v-b.v);let b='';
+ [.85,.9,.95,1].forEach(v=>b+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="0" y2="${H-24}" stroke="${v===.95?'#101c28':'#e8edf2'}" ${v===.95?'stroke-dasharray="4 4"':''}/><text x="${sx(v)}" y="${H-8}" text-anchor="middle" class="mono">${(v*100)|0}</text>`);
+ d.forEach((s,i)=>{const y=i*rh+rh/2,low=s.v<.95,col=low?'#b45309':'#0d9488';b+=`<g data-t="<b>${s.n}</b><br>OTIF ${pc(s.v)}<br><span>lead time ${s.lt} days</span>"><text x="2" y="${y+4}" class="ink" style="font-size:12px">${s.n}</text><line x1="${sx(.85)}" x2="${sx(s.v)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><circle cx="${sx(s.v)}" cy="${y}" r="6" fill="${col}" stroke="#fff" stroke-width="1.5"/><text x="${W-2}" y="${y+4}" text-anchor="end" class="mono ink">${(s.v*100).toFixed(1)}</text></g>`});
+ el.innerHTML=svg(W,H,b)}
+function renderMult(){const el=$('mult'),W=el.clientWidth,cols=W<560?1:W<760?2:3,cw=(W-(cols-1)*14)/cols,ch=96,H=Math.ceil(5/cols)*(ch+26);let b='';
+ LINES.forEach((ln,i)=>{const gx=(i%cols)*(cw+14),gy=Math.floor(i/cols)*(ch+26),vals=MN.map((_,m)=>lineOEE(i,m,S.S)),lo=.6,hi=1,bw=cw/12,sy=v=>gy+16+(ch-16)*(1-(v-lo)/(hi-lo)),act=S.L==='all'||S.L===ln.id;
+  b+=`<g opacity="${act?1:.35}"><text x="${gx}" y="${gy+9}" class="ink" style="font-weight:600;font-size:12px">${ln.n}</text><line x1="${gx}" x2="${gx+cw}" y1="${sy(ln.tgt)}" y2="${sy(ln.tgt)}" stroke="#101c28" stroke-dasharray="3 3"/>`;
+  vals.forEach((v,m)=>{const x=gx+m*bw+1.5,below=v<ln.tgt;b+=`<g class="hit" data-m="${m}" data-t="<b>${ln.n}, ${MN[m]}</b><br>OEE ${pc(v)}<br><span>${((v-ln.tgt)*100).toFixed(1)} pts vs target</span>"><rect x="${x}" y="${sy(v)}" width="${Math.max(2,bw-3)}" height="${gy+ch-sy(v)}" rx="2" fill="${below?'#d97706':'#7c93b8'}" ${m===S.m?'stroke="#101c28" stroke-width="2"':''}/></g>`;if(m%3===0)b+=`<text x="${x+(bw-3)/2}" y="${gy+ch+12}" text-anchor="middle" class="mono">${MN[m]}</text>`});
+  b+=`<text x="${gx+cw}" y="${gy+9}" text-anchor="end" class="mono ink">${(vals[S.m]*100).toFixed(1)}</text></g>`});
+ el.innerHTML=svg(W,H,b)}
+function renderAll(){renderTop();renderBullet();renderWF();renderPar();renderSPC();renderSlope();renderBub();renderTree();renderSup();renderMult()}
+function setup(){$('mSel').innerHTML=MF.map((n,i)=>`<option value="${i}">${n} 2026</option>`).join('');$('mSel').value=S.m;
+ const mk=(id,items,key)=>{$(id).innerHTML=items.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S[key]===v}">${l}</button>`).join('')};
+ const draw=()=>{mk('lSeg',[['all','All lines'],...LINES.map(l=>[l.id,l.n])],'L');mk('sSeg',[['all','All'],['A','A'],['B','B'],['C','C']],'S')};draw();
+ $('mSel').onchange=e=>{S.m=+e.target.value;renderAll()};
+ $('lSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.L=b.dataset.v;draw();renderAll()}};
+ $('sSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.S=b.dataset.v;draw();renderAll()}};
+ document.addEventListener('click',e=>{const g=e.target.closest('[data-line]');if(g){S.L=S.L===g.dataset.line?'all':g.dataset.line;draw();renderAll();return}const mm=e.target.closest('[data-m]');if(mm){S.m=+mm.dataset.m;$('mSel').value=S.m;renderAll()}});
+ const tip=$('tip');document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-t]');if(!t){tip.style.opacity=0;return}tip.innerHTML=t.dataset.t;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'});
+ document.addEventListener('pointerleave',()=>tip.style.opacity=0);
+ let to;new ResizeObserver(()=>{clearTimeout(to);to=setTimeout(renderAll,80)}).observe(document.querySelector('.wrap'));renderAll()}
+setup();
+</script></body></html>
