@@ -1,3 +1,2 @@
-# Karim El Haeis – Portfolio
-
-Static portfolio site (HTML, CSS, JavaScript). Source of the current version: private repository data-journey-portfolio.
+# karimelhaeis-stack.github.io
+Personal Portfolio | Data Analytics, Power BI &amp; SAP Analytics Cloud |
