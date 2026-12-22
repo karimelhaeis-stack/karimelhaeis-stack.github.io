@@ -134,7 +134,7 @@ var so,io;
 function wireNav(){
   if(so)so.disconnect();if(!("IntersectionObserver" in window))return;
   so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)$$(".menu a").forEach(function(a){var on=a.dataset.s===e.target.id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})})},{rootMargin:"-45% 0px -50% 0px"});
-  ["home","services","work","about","contact"].forEach(function(k){var s=document.getElementById(k);if(s)so.observe(s)});
+  ["home","services","about","work","contact"].forEach(function(k){var s=document.getElementById(k);if(s)so.observe(s)});
 }
 function reveal(){
   if(io)io.disconnect();
@@ -145,4 +145,19 @@ function reveal(){
 window.addEventListener("scroll",function(){$("#nav").classList.toggle("sc",window.scrollY>24)},{passive:true});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("#menu").classList.remove("open");$("#burger").setAttribute("aria-expanded","false")}});
 render();
+})();
+(function(){
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce||!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+var cur=null,raf=0,px=0,py=0;
+function apply(){raf=0;if(!cur)return;var r=cur.getBoundingClientRect(),x=(px-r.left)/r.width,y=(py-r.top)/r.height;
+cur.style.setProperty("--ry",((x-.5)*7).toFixed(2)+"deg");cur.style.setProperty("--rx",((.5-y)*5).toFixed(2)+"deg");
+cur.style.setProperty("--gx",(x*100).toFixed(1)+"%");cur.style.setProperty("--gy",(y*100).toFixed(1)+"%")}
+function out(){if(cur){cur.classList.remove("tilt");cur.style.removeProperty("--rx");cur.style.removeProperty("--ry");cur=null}}
+document.addEventListener("pointermove",function(e){
+if(e.pointerType!=="mouse")return;var c=e.target.closest&&e.target.closest(".wc");
+if(!c){out();return}
+if(c!==cur){out();cur=c;c.classList.add("tilt")}
+px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(apply)},{passive:true});
+document.addEventListener("pointerleave",out);
 })();

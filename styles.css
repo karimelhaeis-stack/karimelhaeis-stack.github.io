@@ -169,7 +169,7 @@ dialog[open]{animation:fi .3s}
  .hero-foot{grid-template-columns:1fr}
 }
 @media(max-width:620px){
- body{font-size:16px}.nav .in{gap:10px}.logo span{display:none}.lang button{min-width:36px}
+ body{font-size:16px}.nav .in{gap:10px}.logo span{font-size:16px}.lang button{min-width:36px}
  .hero{min-height:calc(100svh - 0px)}h1{font-size:clamp(46px,16vw,76px)}.hero-foot{margin-top:clamp(150px,34vh,260px)}
  .sv-b .tag{display:none}.sv-b{grid-template-columns:30px 1fr 16px}
  .cert{grid-template-columns:60px 1fr}.cert img{width:60px;height:60px}.cert .lnk{grid-column:1/-1}
@@ -180,3 +180,13 @@ dialog[open]{animation:fi .3s}
 }
 .dl h2,.wc h3{text-wrap:balance}
 .dl h3.dh{margin:26px 0 8px}.dl a{color:inherit;text-decoration:underline;text-underline-offset:3px}.miss{font-style:italic;border-bottom:1px dashed currentColor}
+/* Motion v2: weicheres Einblenden, 3D-Kipp-Effekt auf Projektkarten */
+.rv{transform:translateY(30px) scale(.985);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.wk{perspective:1400px}
+.wc{position:relative;transform-style:preserve-3d;backface-visibility:hidden}
+.wc::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 60%)}
+.wc.tilt{transition:transform .12s ease-out,border-color .3s,box-shadow .3s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);box-shadow:0 28px 60px rgba(0,0,0,.35)}
+.wc.tilt::after{opacity:1}
+.wc:not(.tilt){transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s,border-color .25s}.btn:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.wc.tilt{transform:none}.btn:hover{transform:none}}

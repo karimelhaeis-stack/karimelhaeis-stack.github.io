@@ -135,3 +135,5 @@ T.en.ft.copy="\u00a9 2026";T.de.ft.copy="\u00a9 2026";
 var d1="SAP Certified Data Analyst. Power BI and SAP Analytics Cloud dashboards, analytics and AI. From Data to Intelligence.",d2="SAP-zertifizierter Data Analyst. Dashboards mit Power BI und SAP Analytics Cloud, Analytics und KI.";
 if(T.en.desc)T.en.desc=d1;if(T.de.desc)T.de.desc=d2;if(C.en.desc)C.en.desc=d1;if(C.de.desc)C.de.desc=d2;
 })();
+
+(function(){var T=window.T;["en","de"].forEach(function(l){var n=T[l].nav,w=n[2],a=n[3];n[2]=a;n[3]=w});})();
